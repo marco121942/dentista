@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Dental OdontoSana - Cuidado Dental Moderno y Profesional</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom configuration for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- Top Info Bar (Unified standard full-width top bar, no weird floating margins) -->
+    <div class="bg-slate-900 text-slate-300 text-xs py-2.5 px-6 hidden sm:block border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span class="flex items-center"><i class="fa-solid fa-phone mr-2 text-brand-400"></i> +52 (55) 1234-5678</span>
+                <span class="flex items-center"><i class="fa-solid fa-envelope mr-2 text-brand-400"></i> contacto@odontosana.com</span>
+                <span class="flex items-center"><i class="fa-solid fa-location-dot mr-2 text-brand-400"></i> Paseo de la Reforma 405, CDMX</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <span>Lunes a Sábado: 8:00 AM - 8:00 PM</span>
+                <div class="flex space-x-3.5 border-l border-slate-700 pl-4">
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Navigation (Unified modern header, flush with the body, no double floating island look) -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#inicio" class="flex items-center space-x-3">
+                        <div class="bg-gradient-to-tr from-brand-600 to-cyan-500 text-white p-3 rounded-2xl shadow-lg shadow-brand-500/20">
+                            <i class="fa-solid fa-tooth text-xl"></i>
+                        </div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">Odonto<span class="text-brand-600">Sana</span></span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-slate-600 hover:text-brand-600 font-semibold transition-colors">Inicio</a>
+                    <a href="#servicios" class="text-slate-600 hover:text-brand-600 font-semibold transition-colors">Servicios</a>
+                    <a href="#antes-despues" class="text-slate-600 hover:text-brand-600 font-semibold transition-colors">Antes/Después</a>
+                    <a href="#nosotros" class="text-slate-600 hover:text-brand-600 font-semibold transition-colors">Nosotros</a>
+                    <a href="#comunidad" class="text-slate-600 hover:text-brand-600 font-semibold transition-colors">Comunidad</a>
+                    <a href="#testimonios" class="text-slate-600 hover:text-brand-600 font-semibold transition-colors">Testimonios</a>
+                    <a href="#cita" class="bg-gradient-to-r from-brand-600 to-cyan-600 hover:from-brand-700 hover:to-cyan-700 text-white px-6 py-3 rounded-2xl font-bold shadow-md shadow-brand-600/10 hover:shadow-brand-600/20 transform hover:-translate-y-0.5 transition-all duration-200">
+                        Agendar Cita
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menu-btn" type="button" class="text-slate-600 hover:text-brand-600 p-2.5 rounded-xl hover:bg-slate-100/50 transition-colors focus:outline-none" aria-label="Abrir menú">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-lg border-t border-slate-100 rounded-b-3xl shadow-lg mt-0 mx-0">
+            <div class="px-6 pt-3 pb-8 space-y-3">
+                <a href="#inicio" class="mobile-link block px-4 py-3 rounded-2xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">Inicio</a>
+                <a href="#servicios" class="mobile-link block px-4 py-3 rounded-2xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">Servicios</a>
+                <a href="#antes-despues" class="mobile-link block px-4 py-3 rounded-2xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">Antes/Después</a>
+                <a href="#nosotros" class="mobile-link block px-4 py-3 rounded-2xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">Nosotros</a>
+                <a href="#comunidad" class="mobile-link block px-4 py-3 rounded-2xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">Comunidad</a>
+                <a href="#testimonios" class="mobile-link block px-4 py-3 rounded-2xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">Testimonios</a>
+                <a href="#cita" class="mobile-link block w-full text-center bg-gradient-to-r from-brand-600 to-cyan-600 text-white px-5 py-3.5 rounded-2xl font-bold transition-all">
+                    Agendar Cita
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (MODIFIED: Beautiful Intuitive Carousel) -->
+    <section id="inicio" class="relative overflow-hidden pt-16 pb-24 md:py-36 bg-gradient-to-b from-white to-slate-50 group">
+        <!-- Floating organic decorative blobs (soft gradients) -->
+        <div class="absolute top-1/2 right-0 -z-10 h-[600px] w-[600px] rounded-full bg-brand-100/40 blur-3xl transform translate-x-1/3 -translate-y-1/2"></div>
+        <div class="absolute top-10 left-10 -z-10 h-[400px] w-[400px] rounded-full bg-cyan-100/30 blur-3xl transform -translate-x-1/4"></div>
+
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 relative">
+            
+            <!-- Carousel Container -->
+            <div class="overflow-hidden w-full rounded-[2.5rem]">
+                <div class="flex transition-transform duration-700 ease-in-out" id="hero-slider-track">
+                    
+                    <!-- Slide 1: Odontología Digital / General -->
+                    <div class="hero-slide w-full flex-shrink-0 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center px-4">
+                        <!-- Text Content -->
+                        <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                            <span class="inline-flex items-center space-x-2 bg-brand-50 text-brand-700 text-xs font-bold px-4 py-1.5 rounded-full border border-brand-100">
+                                <i class="fa-solid fa-sparkles text-brand-500 animate-pulse"></i>
+                                <span>Líderes en Odontología Digital</span>
+                            </span>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                                Tu sonrisa es nuestra <br>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-teal-500 to-cyan-500">mayor prioridad</span>
+                            </h1>
+                            <p class="text-base sm:text-lg text-slate-500 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                                Experimenta un cuidado dental avanzado, cómodo y completamente sin dolor. En OdontoSana combinamos tecnología 3D de última generación con especialistas de primer nivel para transformar tu sonrisa.
+                            </p>
+                            
+                            <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 justify-center lg:justify-start pt-2">
+                                <a href="#cita" class="bg-gradient-to-r from-brand-600 to-cyan-600 hover:from-brand-700 hover:to-cyan-700 text-white px-8 py-4 rounded-2xl font-bold text-center shadow-lg shadow-brand-600/20 hover:shadow-brand-600/35 transform hover:-translate-y-0.5 transition-all duration-200">
+                                    <i class="fa-solid fa-calendar-days mr-2"></i> Agendar Cita Online
+                                </a>
+                                <a href="#servicios" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/80 px-8 py-4 rounded-2xl font-bold text-center shadow-sm hover:shadow transform hover:-translate-y-0.5 transition-all duration-200">
+                                    Ver Tratamientos
+                                </a>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-y-3 gap-x-6 pt-8 border-t border-slate-200/60 justify-center lg:justify-start">
+                                <div class="flex items-center space-x-2 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                    <i class="fa-solid fa-circle-check text-brand-500 text-base"></i>
+                                    <span>Cuidado sin dolor</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                    <i class="fa-solid fa-circle-check text-brand-500 text-base"></i>
+                                    <span>Tecnología 3D</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                    <i class="fa-solid fa-circle-check text-brand-500 text-base"></i>
+                                    <span>Trato 5 estrellas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Side -->
+                        <div class="lg:col-span-5 relative mt-6 lg:mt-0">
+                            <div class="relative mx-auto max-w-[440px] lg:max-w-none">
+                                <div class="absolute -inset-4 rounded-[2.5rem] bg-brand-500/10 transform rotate-6 border border-brand-500/20"></div>
+                                <div class="absolute -inset-4 rounded-[2.5rem] bg-cyan-500/10 transform -rotate-3 border border-cyan-500/20"></div>
+                                
+                                <img class="relative rounded-[2rem] shadow-2xl object-cover w-full h-[360px] sm:h-[460px] border-4 border-white" 
+                                     src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800" 
+                                     alt="Paciente sonriente atendido por especialista en clínica OdontoSana">
+                                
+                                <div class="absolute -bottom-6 -left-6 glass-panel p-4.5 rounded-2xl shadow-xl flex items-center space-x-3.5 max-w-[240px] border border-white/40">
+                                    <div class="bg-gradient-to-tr from-brand-500 to-cyan-500 text-white p-3 rounded-xl shadow-md">
+                                        <i class="fa-solid fa-award text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs font-extrabold text-slate-900">Dentistas Certificados</h4>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Especialistas Acreditados</p>
+                                    </div>
+                                </div>
+
+                                <div class="absolute -top-6 -right-6 glass-panel p-3.5 rounded-2xl shadow-xl flex items-center space-x-2.5 max-w-[200px] border border-white/40">
+                                    <div class="bg-emerald-100 text-emerald-600 p-2 rounded-xl flex-shrink-0">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-[10px] font-extrabold text-slate-900">Citas Disponibles</h4>
+                                        <p class="text-[8px] text-slate-500 mt-0.5">Atención rápida hoy</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Ortodoncia Invisible (Alineadores) -->
+                    <div class="hero-slide w-full flex-shrink-0 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center px-4">
+                        <!-- Text Content -->
+                        <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                            <span class="inline-flex items-center space-x-2 bg-brand-50 text-brand-700 text-xs font-bold px-4 py-1.5 rounded-full border border-brand-100">
+                                <i class="fa-solid fa-wand-magic-sparkles text-brand-500 animate-pulse"></i>
+                                <span>Ortodoncia de Vanguardia</span>
+                            </span>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                                Diseña tu sonrisa de forma <br>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-teal-500 to-cyan-500">100% invisible</span>
+                            </h1>
+                            <p class="text-base sm:text-lg text-slate-500 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                                Consigue la alineación ideal de tus dientes sin las molestias ni la visibilidad de los brackets metálicos tradicionales. Nuestros alineadores invisibles impresos en 3D son cómodos, removibles y muy estéticos.
+                            </p>
+                            
+                            <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 justify-center lg:justify-start pt-2">
+                                <a href="#cita" class="bg-gradient-to-r from-brand-600 to-cyan-600 hover:from-brand-700 hover:to-cyan-700 text-white px-8 py-4 rounded-2xl font-bold text-center shadow-lg shadow-brand-600/20 hover:shadow-brand-600/35 transform hover:-translate-y-0.5 transition-all duration-200">
+                                    <i class="fa-solid fa-calendar-days mr-2"></i> Diagnóstico Gratis
+                                </a>
+                                <a href="#antes-despues" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/80 px-8 py-4 rounded-2xl font-bold text-center shadow-sm hover:shadow transform hover:-translate-y-0.5 transition-all duration-200">
+                                    Ver Antes y Después
+                                </a>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-y-3 gap-x-6 pt-8 border-t border-slate-200/60 justify-center lg:justify-start">
+                                <div class="flex items-center space-x-2 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                    <i class="fa-solid fa-circle-check text-brand-500 text-base"></i>
+                                    <span>Removibles y limpios</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                    <i class="fa-solid fa-circle-check text-brand-500 text-base"></i>
+                                    <span>Planificación Digital</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                    <i class="fa-solid fa-circle-check text-brand-500 text-base"></i>
+                                    <span>Menos tiempo</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Side -->
+                        <div class="lg:col-span-5 relative mt-6 lg:mt-0">
+                            <div class="relative mx-auto max-w-[440px] lg:max-w-none">
+                                <div class="absolute -inset-4 rounded-[2.5rem] bg-brand-500/10 transform rotate-6 border border-brand-500/20"></div>
+                                <div class="absolute -inset-4 rounded-[2.5rem] bg-cyan-500/10 transform -rotate-3 border border-cyan-500/20"></div>
+                                
+                                <img class="relative rounded-[2rem] shadow-2xl object-cover w-full h-[360px] sm:h-[460px] border-4 border-white" 
+                                     src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=800" 
+                                     alt="Paciente mostrando sonrisa perfectamente alineada y limpia">
+                                
+                                <div class="absolute -bottom-6 -left-6 glass-panel p-4.5 rounded-2xl shadow-xl flex items-center space-x-3.5 max-w-[240px] border border-white/40">
+                                    <div class="bg-gradient-to-tr from-brand-500 to-cyan-500 text-white p-3 rounded-xl shadow-md">
+                                        <i class="fa-solid fa-microscope text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs font-extrabold text-slate-900">Tecnología 3D</h4>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Escaneo intraoral digital</p>
+                                    </div>
+                                </div>
+
+                                <div class="absolute -top-6 -right-6 glass-panel p-3.5 rounded-2xl shadow-xl flex items-center space-x-2.5 max-w-[200px] border border-white/40">
+                                    <div class="bg-brand-100 text-brand-600 p-2 rounded-xl flex-shrink-0">
+                                        <i class="fa-solid fa-sparkles"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-[10px] font-extrabold text-slate-900">Resultados Estéticos</h4>
+                                        <p class="text-[8px] text-slate-500 mt-0.5">Sonrisa de revista</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Estética y Blanqueamiento -->
+                    <div class="hero-slide w-full flex-shrink-0 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center px-4">
+                        <!-- Text Content -->
+                        <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                            <span class="inline-flex items-center space-x-2 bg-brand-50 text-brand-700 text-xs font-bold px-4 py-1.5 rounded-full border border-brand-100">
+                                <i class="fa-solid fa-teeth text-brand-500 animate-pulse"></i>
+                                <span>Estética Dental Premium</span>
+                            </span>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                                Dientes más blancos en <br>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-teal-500 to-cyan-500">una sola sesión</span>
+                            </h1>
+                            <p class="text-base sm:text-lg text-slate-500 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                                Recupera el brillo de tu sonrisa con nuestro blanqueamiento clínico dental láser acelerado. Seguro para tu esmalte, elimina manchas y proporciona resultados espectaculares en solo 45 minutos.
+                            </p>
+                            
+                            <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 justify-center lg:justify-start pt-2">
+                                <a href="#cita" class="bg-gradient-to-r from-brand-600 to-cyan-600 hover:from-brand-700 hover:to-cyan-700 text-white px-8 py-4 rounded-2xl font-bold text-center shadow-lg shadow-brand-600/20 hover:shadow-brand-600/35 transform hover:-translate-y-0.5 transition-all duration-200">
+                                    <i class="fa-solid fa-calendar-days mr-2"></i> Agendar Blanqueamiento
+                                </a>
+                                <a href="#servicios" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/80 px-8 py-4 rounded-2xl font-bold text-center shadow-sm hover:shadow transform hover:-translate-y-0.5 transition-all duration-200">
+                                    Ver Tratamiento
+                                </a>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-y-3 gap-x-6 pt-8 border-t border-slate-200/60 justify-center lg:justify-start">
+                                <div class="flex items-center space-x-2 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                    <i class="fa-solid fa-circle-check text-brand-500 text-base"></i>
+                                    <span>5 tonos más claro</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                    <i class="fa-solid fa-circle-check text-brand-500 text-base"></i>
+                                    <span>Protección de esmalte</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                    <i class="fa-solid fa-circle-check text-brand-500 text-base"></i>
+                                    <span>Sesión de 45 minutos</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Side -->
+                        <div class="lg:col-span-5 relative mt-6 lg:mt-0">
+                            <div class="relative mx-auto max-w-[440px] lg:max-w-none">
+                                <div class="absolute -inset-4 rounded-[2.5rem] bg-brand-500/10 transform rotate-6 border border-brand-500/20"></div>
+                                <div class="absolute -inset-4 rounded-[2.5rem] bg-cyan-500/10 transform -rotate-3 border border-cyan-500/20"></div>
+                                
+                                <img class="relative rounded-[2rem] shadow-2xl object-cover w-full h-[360px] sm:h-[460px] border-4 border-white" 
+                                     src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800" 
+                                     alt="Odontóloga aplicando blanqueamiento estético en consultorio clínico moderno">
+                                
+                                <div class="absolute -bottom-6 -left-6 glass-panel p-4.5 rounded-2xl shadow-xl flex items-center space-x-3.5 max-w-[240px] border border-white/40">
+                                    <div class="bg-gradient-to-tr from-brand-500 to-cyan-500 text-white p-3 rounded-xl shadow-md">
+                                        <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs font-extrabold text-slate-900">Brillo de Revista</h4>
+                                        <p class="text-[10px] text-slate-500 mt-0.5">Estética dental avanzada</p>
+                                    </div>
+                                </div>
+
+                                <div class="absolute -top-6 -right-6 glass-panel p-3.5 rounded-2xl shadow-xl flex items-center space-x-2.5 max-w-[200px] border border-white/40">
+                                    <div class="bg-emerald-100 text-emerald-600 p-2 rounded-xl flex-shrink-0">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-[10px] font-extrabold text-slate-900">Esmalte Protegido</h4>
+                                        <p class="text-[8px] text-slate-500 mt-0.5">Tecnología no invasiva</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Navigation Arrows (appear on hover on large screens) -->
+            <button id="prev-hero-btn" class="absolute left-0 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white text-slate-700 w-12 h-12 rounded-full flex items-center justify-center border border-slate-200/50 shadow-md backdrop-blur-md hover:scale-105 transition-all z-10 hidden lg:opacity-0 lg:group-hover:opacity-100 lg:flex" aria-label="Anterior diapositiva">
+                <i class="fa-solid fa-chevron-left text-sm"></i>
+            </button>
+            <button id="next-hero-btn" class="absolute right-0 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white text-slate-700 w-12 h-12 rounded-full flex items-center justify-center border border-slate-200/50 shadow-md backdrop-blur-md hover:scale-105 transition-all z-10 hidden lg:opacity-0 lg:group-hover:opacity-100 lg:flex" aria-label="Siguiente diapositiva">
+                <i class="fa-solid fa-chevron-right text-sm"></i>
+            </button>
+
+            <!-- Indicators Dots -->
+            <div class="flex justify-center space-x-2.5 mt-8 relative z-10" id="hero-slider-dots">
+                <button class="hero-dot w-6 h-3 rounded-full bg-brand-600 transition-all duration-300" data-hero-slide="0" aria-label="Ir a diapositiva 1"></button>
+                <button class="hero-dot w-3 h-3 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300" data-hero-slide="1" aria-label="Ir a diapositiva 2"></button>
+                <button class="hero-dot w-3 h-3 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300" data-hero-slide="2" aria-label="Ir a diapositiva 3"></button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Curved divider SVG from Hero to Stats -->
+    <div class="w-full overflow-hidden leading-none select-none pointer-events-none bg-slate-50">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-[60px] text-slate-50 fill-current">
+            <path d="M0,0 C150,90 350,120 600,120 C850,120 1050,90 1200,0 L1200,120 L0,120 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Clinic Stats & Services Section -->
+    <section class="bg-slate-50 pb-20 pt-4">
+        <!-- Stats Bar -->
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 mb-20 reveal-zoom">
+            <div class="glass-panel p-8 sm:p-10 rounded-[2rem] shadow-sm grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-y lg:divide-y-0 lg:divide-x divide-slate-200/60 border border-white/40">
+                <div class="pt-4 lg:pt-0">
+                    <p class="text-4xl sm:text-5xl font-extrabold text-brand-600">10+</p>
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-2.5">Años de Trayectoria</p>
+                </div>
+                <div class="pt-4 lg:pt-0">
+                    <p class="text-4xl sm:text-5xl font-extrabold text-brand-600">5K+</p>
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-2.5">Pacientes Satisfechos</p>
+                </div>
+                <div class="pt-4 lg:pt-0">
+                    <p class="text-4xl sm:text-5xl font-extrabold text-brand-600">12+</p>
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-2.5">Médicos Especialistas</p>
+                </div>
+                <div class="pt-4 lg:pt-0">
+                    <p class="text-4xl sm:text-5xl font-extrabold text-brand-600">99%</p>
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-2.5">Pacientes Felices</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services -->
+        <div id="servicios" class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal">
+                <span class="text-brand-600 font-extrabold text-xs tracking-widest uppercase bg-brand-100 px-4 py-1.5 rounded-full">Nuestros Tratamientos</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+                    Servicios Integrales para el cuidado de tu boca
+                </h2>
+                <p class="text-slate-500 text-sm sm:text-base leading-relaxed">
+                    Ofrecemos una amplia gama de especialidades dentales en un solo lugar, garantizando profesionalismo y soluciones a tu medida.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="reveal bg-white p-8 rounded-3xl border border-slate-100 hover:border-brand-200 shadow-sm hover-card-shadow hover:-translate-y-1.5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="flex-grow">
+                        <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                            <i class="fa-solid fa-briefcase-medical text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Odontología General</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                            Revisiones preventivas, limpiezas dentales profesionales por ultrasonido y resinas estéticas para eliminar caries eficazmente.
+                        </p>
+                    </div>
+                    <a href="#cita" class="text-brand-600 font-extrabold text-sm inline-flex items-center hover:text-brand-700 transition-colors mt-auto">
+                        Saber más <i class="fa-solid fa-arrow-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="reveal delay-100 bg-white p-8 rounded-3xl border border-slate-100 hover:border-brand-200 shadow-sm hover-card-shadow hover:-translate-y-1.5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="flex-grow">
+                        <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                            <i class="fa-solid fa-teeth-open text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Ortodoncia</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                            Alinea tus dientes con brackets metálicos tradicionales, estéticos de zafiro o con la última tecnología en alineadores invisibles.
+                        </p>
+                    </div>
+                    <a href="#antes-despues" class="text-brand-600 font-extrabold text-sm inline-flex items-center hover:text-brand-700 transition-colors mt-auto">
+                        Ver caso real <i class="fa-solid fa-arrow-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="reveal delay-200 bg-white p-8 rounded-3xl border border-slate-100 hover:border-brand-200 shadow-sm hover-card-shadow hover:-translate-y-1.5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="flex-grow">
+                        <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                            <i class="fa-solid fa-teeth text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Implantes Dentales</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                            Recupera la funcionalidad y estética de tu boca reemplazando piezas perdidas con implantes de titanio altamente duraderos.
+                        </p>
+                    </div>
+                    <a href="#cita" class="text-brand-600 font-extrabold text-sm inline-flex items-center hover:text-brand-700 transition-colors mt-auto">
+                        Saber más <i class="fa-solid fa-arrow-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="reveal bg-white p-8 rounded-3xl border border-slate-100 hover:border-brand-200 shadow-sm hover-card-shadow hover:-translate-y-1.5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="flex-grow">
+                        <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Estética y Blanqueamiento</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                            Aclara el tono de tus dientes hasta 5 tonos en una sola sesión o coloca carillas de porcelana para una sonrisa de revista.
+                        </p>
+                    </div>
+                    <a href="#cita" class="text-brand-600 font-extrabold text-sm inline-flex items-center hover:text-brand-700 transition-colors mt-auto">
+                        Saber más <i class="fa-solid fa-arrow-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="reveal delay-100 bg-white p-8 rounded-3xl border border-slate-100 hover:border-brand-200 shadow-sm hover-card-shadow hover:-translate-y-1.5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="flex-grow">
+                        <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                            <i class="fa-solid fa-child-reaching text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Odontopediatría</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                            Cuidado dental infantil con un enfoque lúdico y cariñoso para que los más pequeños amen ir al dentista.
+                        </p>
+                    </div>
+                    <a href="#cita" class="text-brand-600 font-extrabold text-sm inline-flex items-center hover:text-brand-700 transition-colors mt-auto">
+                        Saber más <i class="fa-solid fa-arrow-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="reveal delay-200 bg-white p-8 rounded-3xl border border-slate-100 hover:border-brand-200 shadow-sm hover-card-shadow hover:-translate-y-1.5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="flex-grow">
+                        <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                            <i class="fa-solid fa-shield-virus text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Periodoncia y Endodoncia</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                            Tratamientos especializados para curar encías inflamadas y sangrantes, y tratamientos de conducto para salvar tus piezas dentales.
+                        </p>
+                    </div>
+                    <a href="#cita" class="text-brand-600 font-extrabold text-sm inline-flex items-center hover:text-brand-700 transition-colors mt-auto">
+                        Saber más <i class="fa-solid fa-arrow-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curved divider SVG from Services to Before/After -->
+    <div class="w-full overflow-hidden leading-none select-none pointer-events-none bg-brand-50 pt-2">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-[60px] text-slate-50 fill-current">
+            <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86C264.91,66.9,188.8,54,87.43,26.54,57.05,18.3,26.9,8.75,0,0V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"></path>
+        </svg>
+    </div>
+
+    <!-- Before & After Interactive Section -->
+    <section id="antes-despues" class="py-20 md:py-28 bg-brand-50 relative overflow-hidden">
+        <div class="absolute top-1/2 left-0 -z-10 h-[300px] w-[300px] rounded-full bg-teal-200/30 blur-3xl transform -translate-x-1/2"></div>
+
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <!-- Text Side -->
+                <div class="lg:col-span-5 space-y-6 reveal-left">
+                    <span class="text-brand-600 font-extrabold text-xs tracking-widest uppercase bg-brand-100 px-4 py-1.5 rounded-full border border-brand-200/30">Casos de Éxito</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                        Transformaciones de sonrisa reales
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        ¿Quieres ver la diferencia de nuestro tratamiento de Ortodoncia? Utiliza el deslizador interactivo de la derecha para comparar el estado inicial (con brackets) y la sonrisa final totalmente alineada y estética.
+                    </p>
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-center space-x-3 text-slate-700">
+                            <div class="bg-brand-100 text-brand-700 p-2 rounded-xl"><i class="fa-solid fa-arrow-left-right text-xs"></i></div>
+                            <span class="text-sm font-bold">Desliza la barra para comparar.</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-slate-700">
+                            <div class="bg-brand-100 text-brand-700 p-2 rounded-xl"><i class="fa-solid fa-wand-magic-sparkles text-xs"></i></div>
+                            <span class="text-sm font-bold">Tratamientos planificados digitalmente.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Slider Side -->
+                <div class="lg:col-span-7 reveal-right">
+                    <div class="relative mx-auto max-w-[560px] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/60 bg-white">
+                        <div class="ba-slider aspect-[4/3] w-full" id="ortho-slider">
+                            
+                            <!-- After Image (Base) -->
+                            <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Sonrisa alineada después del tratamiento dental en OdontoSana" 
+                                 class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none">
+                            <div class="absolute bottom-4 right-4 bg-slate-950/60 backdrop-blur-md text-white text-xs px-4 py-1.5 rounded-full font-bold uppercase tracking-wider z-10">Después</div>
+
+                            <!-- Before Image (Clipped Overlay) -->
+                            <div class="ba-before">
+                                <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&q=80&w=800" 
+                                     alt="Tratamiento inicial de brackets y dientes desalineados en OdontoSana" 
+                                     class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none">
+                            </div>
+                            <div class="absolute bottom-4 left-4 bg-brand-600/90 backdrop-blur-md text-white text-xs px-4 py-1.5 rounded-full font-bold uppercase tracking-wider z-10">Antes</div>
+
+                            <!-- Handle Line & Button -->
+                            <div class="ba-handle"></div>
+
+                            <!-- Invisible Range Input -->
+                            <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Deslizador de comparación Antes y Después">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curved divider SVG from Before/After to About Us -->
+    <div class="w-full overflow-hidden leading-none select-none pointer-events-none bg-white pt-2">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-[60px] text-brand-50 fill-current">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V120H0V56.44Z"></path>
+        </svg>
+    </div>
+
+    <!-- About Section -->
+    <section id="nosotros" class="py-20 md:py-28 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <!-- Image Side -->
+                <div class="lg:col-span-6 relative reveal-left">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img class="rounded-[2rem] shadow-lg w-full h-64 object-cover transform translate-y-6 border border-slate-100" 
+                             src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=400" 
+                             alt="Consultorio moderno OdontoSana">
+                        <img class="rounded-[2rem] shadow-lg w-full h-64 object-cover border border-slate-100" 
+                             src="https://images.unsplash.com/photo-1579684389782-64d84b5e901a?auto=format&fit=crop&q=80&w=400" 
+                             alt="Especialista dental en consulta">
+                    </div>
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-tr from-brand-600 to-cyan-500 text-white p-6 rounded-[2rem] shadow-2xl max-w-[220px] text-center border-2 border-white/80 hidden sm:block">
+                        <i class="fa-solid fa-quote-left text-2xl opacity-50 mb-2"></i>
+                        <p class="text-xs font-bold leading-relaxed">"Calidad humana y tecnología de punta en cada cita."</p>
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="lg:col-span-6 space-y-6 reveal-right">
+                    <span class="text-brand-600 font-extrabold text-xs tracking-widest uppercase bg-brand-100 px-4 py-1.5 rounded-full">Quiénes Somos</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                        Cuidamos tu salud dental con pasión y tecnología
+                    </h2>
+                    <p class="text-slate-500 text-sm sm:text-base leading-relaxed">
+                        En **OdontoSana** cambiamos el concepto tradicional del dentista. Eliminamos el miedo de las visitas dentales gracias a tratamientos indoloros en un espacio cómodo y acoger.
+                    </p>
+                    <p class="text-slate-500 text-sm sm:text-base leading-relaxed">
+                        Diseñamos cada sonrisa de forma personalizada mediante diagnósticos 3D por computadora, asegurando resultados sumamente estéticos y duraderos.
+                    </p>
+                    
+                    <ul class="space-y-4 pt-2">
+                        <li class="flex items-start">
+                            <div class="bg-brand-100 text-brand-700 rounded-full p-1.5 mr-4 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <span class="font-semibold text-slate-700 text-sm sm:text-base">Protocolos rigurosos de bioseguridad y esterilización digital.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-brand-100 text-brand-700 rounded-full p-1.5 mr-4 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <span class="font-semibold text-slate-700 text-sm sm:text-base">Médicos especialistas acreditados a nivel internacional.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-brand-100 text-brand-700 rounded-full p-1.5 mr-4 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <span class="font-semibold text-slate-700 text-sm sm:text-base">Planes de financiamiento a tu medida y meses sin intereses.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Meet the Team -->
+            <div class="mt-28">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Conoce a nuestros Especialistas</h3>
+                    <p class="text-slate-500 text-sm mt-3">Un equipo especializado comprometido con tu bienestar bucal.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Specialist 1 -->
+                    <div class="reveal bg-slate-50 rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm hover-card-shadow hover:-translate-y-1 transition-all group">
+                        <div class="relative overflow-hidden h-[320px] rounded-[2rem] m-3">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 rounded-[2rem]" 
+                                 src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400" 
+                                 alt="Dr. Alejandro Ruiz">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-[2rem]">
+                                <div class="flex space-x-3 text-white">
+                                    <a href="#" class="hover:text-brand-300 text-lg transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                                    <a href="#" class="hover:text-brand-300 text-lg transition-colors"><i class="fa-regular fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 text-center">
+                            <h4 class="text-lg font-bold text-slate-900">Dr. Alejandro Ruiz</h4>
+                            <p class="text-xs font-semibold text-brand-600 uppercase tracking-widest mt-1">Implantología y Rehabilitación</p>
+                            <p class="text-slate-500 text-xs mt-3 leading-relaxed">Especialista con posgrado en Implantología, enfocado en restauraciones estéticas completas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Specialist 2 -->
+                    <div class="reveal delay-100 bg-slate-50 rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm hover-card-shadow hover:-translate-y-1 transition-all group">
+                        <div class="relative overflow-hidden h-[320px] rounded-[2rem] m-3">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 rounded-[2rem]" 
+                                 src="https://images.unsplash.com/photo-1594824813573-246434e3b96f?auto=format&fit=crop&q=80&w=400" 
+                                 alt="Dra. Sofía Méndez">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-[2rem]">
+                                <div class="flex space-x-3 text-white">
+                                    <a href="#" class="hover:text-brand-300 text-lg transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                                    <a href="#" class="hover:text-brand-300 text-lg transition-colors"><i class="fa-regular fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 text-center">
+                            <h4 class="text-lg font-bold text-slate-900">Dra. Sofía Méndez</h4>
+                            <p class="text-xs font-semibold text-brand-600 uppercase tracking-widest mt-1">Ortodoncia y Estética</p>
+                            <p class="text-slate-500 text-xs mt-3 leading-relaxed">Experta certificada en alineadores invisibles y corrección estética dental.</p>
+                        </div>
+                    </div>
+
+                    <!-- Specialist 3 -->
+                    <div class="reveal delay-200 bg-slate-50 rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm hover-card-shadow hover:-translate-y-1 transition-all group">
+                        <div class="relative overflow-hidden h-[320px] rounded-[2rem] m-3">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 rounded-[2rem]" 
+                                 src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=400" 
+                                 alt="Dr. Carlos Gómez">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-[2rem]">
+                                <div class="flex space-x-3 text-white">
+                                    <a href="#" class="hover:text-brand-300 text-lg transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                                    <a href="#" class="hover:text-brand-300 text-lg transition-colors"><i class="fa-regular fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 text-center">
+                            <h4 class="text-lg font-bold text-slate-900">Dr. Carlos Gómez</h4>
+                            <p class="text-xs font-semibold text-brand-600 uppercase tracking-widest mt-1">Odontopediatría</p>
+                            <p class="text-slate-500 text-xs mt-3 leading-relaxed">Apasionado del cuidado bucal de niños en un ambiente lúdico y sin temores.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curved divider SVG from About Us to Testimonials -->
+    <div class="w-full overflow-hidden leading-none select-none pointer-events-none bg-slate-100 pt-6">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-[60px] text-white fill-current">
+            <path d="M0,0 C150,90 350,120 600,120 C850,120 1050,90 1200,0 L1200,120 L0,120 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section id="testimonios" class="py-20 md:py-28 bg-gradient-to-br from-slate-100 to-brand-50/40 border-b border-slate-200/30">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal">
+                <span class="text-brand-600 font-extrabold text-xs tracking-widest uppercase bg-brand-100 px-4 py-1.5 rounded-full">Testimonios</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Opiniones de nuestros pacientes</h2>
+                <p class="text-slate-500 text-sm">
+                    La confianza de quienes visitan nuestra clínica es el reflejo del esfuerzo diario de nuestro equipo.
+                </p>
+            </div>
+
+            <!-- Testimonial Slider Container -->
+            <div class="relative max-w-4xl mx-auto px-4 reveal-zoom">
+                <div class="overflow-hidden relative h-[320px] sm:h-[260px]">
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide absolute inset-0 flex flex-col items-center text-center px-4 md:px-12 transition-all duration-500 opacity-100 transform translate-x-0" data-index="0">
+                        <div class="flex space-x-1 mb-4 text-amber-500">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-base sm:text-lg font-medium text-slate-700 italic leading-relaxed">
+                            "Tenía muchísimo miedo al dentista. En OdontoSana me realizaron un tratamiento de alineadores invisibles. Cero dolor y la Dra. Sofía tiene una paciencia increíble. ¡Muy recomendados!"
+                        </p>
+                        <div class="flex items-center space-x-4 mt-6">
+                            <img class="w-12 h-12 rounded-full object-cover border-2 border-brand-500" 
+                                 src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" 
+                                 alt="Mariana Torres">
+                            <div class="text-left">
+                                <h4 class="font-bold text-slate-900 text-sm">Mariana Torres</h4>
+                                <p class="text-slate-500 text-xs">Paciente de Ortodoncia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide absolute inset-0 flex flex-col items-center text-center px-4 md:px-12 transition-all duration-500 opacity-0 transform translate-x-full" data-index="1">
+                        <div class="flex space-x-1 mb-4 text-amber-500">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-base sm:text-lg font-medium text-slate-700 italic leading-relaxed">
+                            "El Dr. Alejandro me colocó dos implantes. Todo fue planificado digitalmente por computadora y la recuperación fue rapidísima. Volví a masticar con seguridad y a sonreír sin pena."
+                        </p>
+                        <div class="flex items-center space-x-4 mt-6">
+                            <img class="w-12 h-12 rounded-full object-cover border-2 border-brand-500" 
+                                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" 
+                                 alt="Roberto Esquivel">
+                            <div class="text-left">
+                                <h4 class="font-bold text-slate-900 text-sm">Roberto Esquivel</h4>
+                                <p class="text-slate-500 text-xs">Paciente de Implantes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="testimonial-slide absolute inset-0 flex flex-col items-center text-center px-4 md:px-12 transition-all duration-500 opacity-0 transform translate-x-full" data-index="2">
+                        <div class="flex space-x-1 mb-4 text-amber-500">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star text-slate-300"></i>
+                        </div>
+                        <p class="text-base sm:text-lg font-medium text-slate-700 italic leading-relaxed">
+                            "Mi hijo de 6 años asistió por primera vez a limpieza con el Dr. Carlos. Tienen juegos, premios y una paciencia increíble. Salió muy feliz y sin ningún miedo. Gran experiencia."
+                        </p>
+                        <div class="flex items-center space-x-4 mt-6">
+                            <img class="w-12 h-12 rounded-full object-cover border-2 border-brand-500" 
+                                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" 
+                                 alt="Claudia Rivas">
+                            <div class="text-left">
+                                <h4 class="font-bold text-slate-900 text-sm">Claudia Rivas</h4>
+                                <p class="text-slate-500 text-xs">Madre de paciente infantil</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation arrows -->
+                <button id="prev-testimonial" class="absolute left-0 top-1/2 -translate-y-1/2 bg-white hover:bg-slate-100 text-slate-700 w-11 h-11 rounded-full flex items-center justify-center border border-slate-200 shadow-md hover:scale-105 transition-all z-10" aria-label="Anterior testimonio">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button id="next-testimonial" class="absolute right-0 top-1/2 -translate-y-1/2 bg-white hover:bg-slate-100 text-slate-700 w-11 h-11 rounded-full flex items-center justify-center border border-slate-200 shadow-md hover:scale-105 transition-all z-10" aria-label="Siguiente testimonio">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <!-- Indicator dots -->
+                <div class="flex justify-center space-x-2 mt-6">
+                    <button class="dot-btn w-2.5 h-2.5 rounded-full bg-brand-600 transition-colors" data-slide="0" aria-label="Ir al testimonio 1"></button>
+                    <button class="dot-btn w-2.5 h-2.5 rounded-full bg-slate-300 transition-colors" data-slide="1" aria-label="Ir al testimonio 2"></button>
+                    <button class="dot-btn w-2.5 h-2.5 rounded-full bg-slate-300 transition-colors" data-slide="2" aria-label="Ir al testimonio 3"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section (Instagram & TikTok) -->
+    <section id="comunidad" class="py-20 bg-slate-50 border-b border-slate-200/30">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal">
+                <span class="text-brand-600 font-extrabold text-xs tracking-widest uppercase bg-brand-100 px-4 py-1.5 rounded-full">Nuestra Comunidad</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Síguenos en Redes Sociales</h2>
+                <p class="text-slate-500 text-sm">
+                    Compartimos consejos dentales todos los días, casos reales y el día a día en nuestro consultorio.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Instagram Column -->
+                <div class="reveal-left bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm flex flex-col justify-between h-full">
+                    <div>
+                        <!-- Instagram Header Mockup -->
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=100" class="w-12 h-12 rounded-full object-cover border border-slate-100" alt="OdontoSana Logo">
+                                <div>
+                                    <h4 class="font-extrabold text-slate-900 text-sm flex items-center">
+                                        odontosana_clinic <i class="fa-solid fa-circle-check text-blue-500 text-xs ml-1"></i>
+                                  </h4>
+                                  <p class="text-xs text-slate-500">Instagram</p>
+                                </div>
+                            </div>
+                            <a href="https://instagram.com" target="_blank" class="bg-gradient-to-r from-purple-600 to-pink-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow shadow-pink-500/10">Seguir</a>
+                        </div>
+                        
+                        <!-- Instagram Stats -->
+                        <div class="grid grid-cols-3 gap-2 border-y border-slate-100 py-3.5 mb-6 text-center text-xs">
+                            <div><span class="font-bold text-slate-900 block">412</span> <span class="text-slate-400 text-[10px]">Publicaciones</span></div>
+                            <div><span class="font-bold text-slate-900 block">12.4K</span> <span class="text-slate-400 text-[10px]">Seguidores</span></div>
+                            <div><span class="font-bold text-slate-900 block">150</span> <span class="text-slate-400 text-[10px]">Seguidos</span></div>
+                        </div>
+
+                        <!-- Instagram Grid (Mockup posts) -->
+                        <div class="grid grid-cols-3 gap-3 mb-6">
+                            <!-- Post 1 -->
+                            <div class="relative group rounded-xl overflow-hidden aspect-square border border-slate-100">
+                                <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover" alt="Instagram Post 1">
+                                <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4 text-white text-xs font-bold">
+                                    <span><i class="fa-solid fa-heart mr-1"></i> 182</span>
+                                    <span><i class="fa-solid fa-comment mr-1"></i> 14</span>
+                                </div>
+                            </div>
+                            <!-- Post 2 -->
+                            <div class="relative group rounded-xl overflow-hidden aspect-square border border-slate-100">
+                                <img src="https://images.unsplash.com/photo-1579684389782-64d84b5e901a?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover" alt="Instagram Post 2">
+                                <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4 text-white text-xs font-bold">
+                                    <span><i class="fa-solid fa-heart mr-1"></i> 340</span>
+                                    <span><i class="fa-solid fa-comment mr-1"></i> 29</span>
+                                </div>
+                            </div>
+                            <!-- Post 3 -->
+                            <div class="relative group rounded-xl overflow-hidden aspect-square border border-slate-100">
+                                <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover" alt="Instagram Post 3">
+                                <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4 text-white text-xs font-bold">
+                                    <span><i class="fa-solid fa-heart mr-1"></i> 512</span>
+                                    <span><i class="fa-solid fa-comment mr-1"></i> 45</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://instagram.com" target="_blank" class="w-full border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-bold py-4 rounded-2xl text-center transition-all flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-instagram text-base text-pink-500"></i>
+                        <span>Ver más en Instagram</span>
+                    </a>
+                </div>
+
+                <!-- TikTok Column -->
+                <div class="reveal-right bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm flex flex-col justify-between h-full">
+                    <div>
+                        <!-- TikTok Header Mockup -->
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=100" class="w-12 h-12 rounded-full object-cover border border-slate-100" alt="OdontoSana Logo">
+                                <div>
+                                    <h4 class="font-extrabold text-slate-900 text-sm flex items-center">
+                                        odontosana.tok <i class="fa-solid fa-circle-check text-teal-500 text-xs ml-1"></i>
+                                    </h4>
+                                    <p class="text-xs text-slate-500">TikTok</p>
+                                </div>
+                            </div>
+                            <a href="https://tiktok.com" target="_blank" class="bg-black text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow">Seguir</a>
+                        </div>
+
+                        <!-- TikTok Stats -->
+                        <div class="grid grid-cols-3 gap-2 border-y border-slate-100 py-3.5 mb-6 text-center text-xs">
+                            <div><span class="font-bold text-slate-900 block">45.8K</span> <span class="text-slate-400 text-[10px]">Seguidores</span></div>
+                            <div><span class="font-bold text-slate-900 block">1.2M</span> <span class="text-slate-400 text-[10px]">Me gusta</span></div>
+                            <div><span class="font-bold text-slate-900 block">18</span> <span class="text-slate-400 text-[10px]">Videos</span></div>
+                        </div>
+
+                        <!-- TikTok Video Cards Grid -->
+                        <div class="grid grid-cols-3 gap-3 mb-6">
+                            <!-- Video 1 -->
+                            <div class="relative group rounded-xl overflow-hidden aspect-[9/16] border border-slate-100 bg-slate-900">
+                                <img src="https://images.unsplash.com/photo-1594824813573-246434e3b96f?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover opacity-80 group-hover:opacity-70 transition-all duration-300" alt="TikTok Video 1">
+                                <div class="absolute inset-0 flex flex-col justify-between p-2 text-white">
+                                    <div class="flex justify-between items-center">
+                                        <span class="bg-black/50 backdrop-blur-md px-2 py-0.5 rounded text-[8px] font-bold"><i class="fa-solid fa-play mr-0.5"></i> 15K</span>
+                                    </div>
+                                    <div class="text-[8px] font-extrabold leading-tight text-shadow bg-gradient-to-t from-black/80 to-transparent p-1.5 rounded-b-xl">
+                                        3 Mitos sobre blanqueamiento 🦷
+                                    </div>
+                                </div>
+                                <!-- Central play icon -->
+                                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/30 backdrop-blur-md w-8 h-8 rounded-full flex items-center justify-center text-white scale-90 group-hover:scale-105 transition-transform duration-300 pointer-events-none">
+                                    <i class="fa-solid fa-play text-xs pl-0.5"></i>
+                                </div>
+                            </div>
+                            <!-- Video 2 -->
+                            <div class="relative group rounded-xl overflow-hidden aspect-[9/16] border border-slate-100 bg-slate-900">
+                                <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover opacity-80 group-hover:opacity-70 transition-all duration-300" alt="TikTok Video 2">
+                                <div class="absolute inset-0 flex flex-col justify-between p-2 text-white">
+                                    <div class="flex justify-between items-center">
+                                        <span class="bg-black/50 backdrop-blur-md px-2 py-0.5 rounded text-[8px] font-bold"><i class="fa-solid fa-play mr-0.5"></i> 32K</span>
+                                    </div>
+                                    <div class="text-[8px] font-extrabold leading-tight text-shadow bg-gradient-to-t from-black/80 to-transparent p-1.5 rounded-b-xl">
+                                        Correcto cepillado con brackets ✨
+                                    </div>
+                                </div>
+                                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/30 backdrop-blur-md w-8 h-8 rounded-full flex items-center justify-center text-white scale-90 group-hover:scale-105 transition-transform duration-300 pointer-events-none">
+                                    <i class="fa-solid fa-play text-xs pl-0.5"></i>
+                                </div>
+                            </div>
+                            <!-- Video 3 -->
+                            <div class="relative group rounded-xl overflow-hidden aspect-[9/16] border border-slate-100 bg-slate-900">
+                                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover opacity-80 group-hover:opacity-70 transition-all duration-300" alt="TikTok Video 3">
+                                <div class="absolute inset-0 flex flex-col justify-between p-2 text-white">
+                                    <div class="flex justify-between items-center">
+                                        <span class="bg-black/50 backdrop-blur-md px-2 py-0.5 rounded text-[8px] font-bold"><i class="fa-solid fa-play mr-0.5"></i> 98K</span>
+                                    </div>
+                                    <div class="text-[8px] font-extrabold leading-tight text-shadow bg-gradient-to-t from-black/80 to-transparent p-1.5 rounded-b-xl">
+                                        ¡Reacción a nueva sonrisa! 😭❤️
+                                    </div>
+                                </div>
+                                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/30 backdrop-blur-md w-8 h-8 rounded-full flex items-center justify-center text-white scale-90 group-hover:scale-105 transition-transform duration-300 pointer-events-none">
+                                    <i class="fa-solid fa-play text-xs pl-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://tiktok.com" target="_blank" class="w-full border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-bold py-4 rounded-2xl text-center transition-all flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-tiktok text-base text-black"></i>
+                        <span>Ver más en TikTok</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Appointment & Contact Section -->
+    <section id="cita" class="py-20 md:py-28 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Contact info columns -->
+                <div class="lg:col-span-5 space-y-8 reveal-left">
+                    <div class="space-y-4">
+                        <span class="text-brand-600 font-extrabold text-xs tracking-widest uppercase bg-brand-100 px-4 py-1.5 rounded-full">Agenda hoy</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">¿Listo para sonreír con confianza?</h2>
+                        <p class="text-slate-500 text-sm sm:text-base leading-relaxed">
+                            Usa nuestro nuevo **agendador inteligente paso a paso** para reservar tu espacio ideal en tiempo real. ¡Rápido, visual y sumamente sencillo!
+                        </p>
+                    </div>
+
+                    <!-- Step Tracker Visualization -->
+                    <div class="border-l-2 border-slate-100 pl-6 space-y-8 py-2">
+                        <!-- Step Tracker Item 1 -->
+                        <div class="relative flex items-center space-x-4" id="tracker-step-1">
+                            <div class="absolute -left-[33px] bg-brand-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs ring-4 ring-white transition-all shadow" id="bullet-1">1</div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-sm">Tratamiento y Médico</h4>
+                                <p class="text-xs text-slate-500">Selecciona el servicio y tu doctor preferido.</p>
+                            </div>
+                        </div>
+                        <!-- Step Tracker Item 2 -->
+                        <div class="relative flex items-center space-x-4 opacity-50 transition-opacity duration-300" id="tracker-step-2">
+                            <div class="absolute -left-[33px] bg-slate-200 text-slate-500 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs ring-4 ring-white transition-all" id="bullet-2">2</div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-sm">Fecha y Hora</h4>
+                                <p class="text-xs text-slate-500">Elige un día de la semana y tu franja horaria.</p>
+                            </div>
+                        </div>
+                        <!-- Step Tracker Item 3 -->
+                        <div class="relative flex items-center space-x-4 opacity-50 transition-opacity duration-300" id="tracker-step-3">
+                            <div class="absolute -left-[33px] bg-slate-200 text-slate-500 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs ring-4 ring-white transition-all" id="bullet-3">3</div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-sm">Tus Datos</h4>
+                                <p class="text-xs text-slate-500">Completa tu información para la pre-confirmación.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-center space-x-3 text-slate-600 text-xs">
+                            <div class="bg-brand-50 text-brand-600 p-2 rounded-xl"><i class="fa-solid fa-headset"></i></div>
+                            <span>Línea fija urgencias: <strong>+52 (55) 1234-5678</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Multi-step Form -->
+                <div id="contacto" class="lg:col-span-7 bg-slate-50 border border-slate-100 p-6 sm:p-10 rounded-[2.5rem] shadow-sm relative overflow-hidden reveal-right">
+                    
+                    <!-- Progress Bar Header -->
+                    <div class="flex justify-between items-center mb-8 pb-4 border-b border-slate-200/50">
+                        <h3 class="text-lg font-extrabold text-slate-900 flex items-center">
+                            <i class="fa-solid fa-circle-check text-brand-600 mr-3"></i> Agendar Cita
+                        </h3>
+                        <span class="text-xs font-bold text-brand-600 uppercase tracking-widest" id="step-indicator">Paso 1 de 3</span>
+                    </div>
+
+                    <form id="booking-form" class="space-y-6">
+                        
+                        <!-- ==========================================
+                           STEP 1: TREATMENT & DOCTOR SELECTOR
+                           ========================================== -->
+                        <div id="form-step-1" class="space-y-6 transition-all duration-300">
+                            <!-- Service selector -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">1. Selecciona el tratamiento:</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="service-pills-container">
+                                    <button type="button" class="service-pill border-2 border-slate-200 bg-white hover:border-brand-500 text-slate-700 text-xs font-bold p-5 rounded-2xl transition-all flex items-center space-x-3 text-left focus:outline-none" data-value="odontologia-general">
+                                        <span class="text-brand-600 text-lg"><i class="fa-solid fa-briefcase-medical"></i></span>
+                                        <span>Odontología General</span>
+                                    </button>
+                                    <button type="button" class="service-pill border-2 border-slate-200 bg-white hover:border-brand-500 text-slate-700 text-xs font-bold p-5 rounded-2xl transition-all flex items-center space-x-3 text-left focus:outline-none" data-value="ortodoncia">
+                                        <span class="text-brand-600 text-lg"><i class="fa-solid fa-teeth-open"></i></span>
+                                        <span>Ortodoncia</span>
+                                    </button>
+                                    <button type="button" class="service-pill border-2 border-slate-200 bg-white hover:border-brand-500 text-slate-700 text-xs font-bold p-5 rounded-2xl transition-all flex items-center space-x-3 text-left focus:outline-none" data-value="implantes">
+                                        <span class="text-brand-600 text-lg"><i class="fa-solid fa-teeth"></i></span>
+                                        <span>Implantes Dentales</span>
+                                    </button>
+                                    <button type="button" class="service-pill border-2 border-slate-200 bg-white hover:border-brand-500 text-slate-700 text-xs font-bold p-5 rounded-2xl transition-all flex items-center space-x-3 text-left focus:outline-none" data-value="estetica">
+                                        <span class="text-brand-600 text-lg"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                                        <span>Estética / Blanqueamiento</span>
+                                    </button>
+                                </div>
+                                <input type="hidden" id="selected-service" required>
+                            </div>
+
+                            <!-- Doctor selector -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">2. Selecciona tu especialista:</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="doctor-cards-container">
+                                    
+                                    <!-- Doctor 1 -->
+                                    <button type="button" class="doctor-card border-2 border-slate-200 bg-white hover:border-brand-500 p-4 rounded-2xl transition-all text-center focus:outline-none flex flex-col items-center" data-value="dr-ruiz">
+                                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=100" class="w-12 h-12 rounded-full object-cover mb-2 border border-slate-100 shadow-sm" alt="Dr. Alejandro Ruiz">
+                                        <span class="text-xs font-bold text-slate-900">Dr. A. Ruiz</span>
+                                        <span class="text-[9px] text-slate-500 mt-0.5">Implantes</span>
+                                    </button>
+
+                                    <!-- Doctor 2 -->
+                                    <button type="button" class="doctor-card border-2 border-slate-200 bg-white hover:border-brand-500 p-4 rounded-2xl transition-all text-center focus:outline-none flex flex-col items-center" data-value="dra-mendez">
+                                        <img src="https://images.unsplash.com/photo-1594824813573-246434e3b96f?auto=format&fit=crop&q=80&w=100" class="w-12 h-12 rounded-full object-cover mb-2 border border-slate-100 shadow-sm" alt="Dra. Sofía Méndez">
+                                        <span class="text-xs font-bold text-slate-900">Dra. S. Méndez</span>
+                                        <span class="text-[9px] text-slate-500 mt-0.5">Ortodoncia</span>
+                                    </button>
+
+                                    <!-- Doctor 3 -->
+                                    <button type="button" class="doctor-card border-2 border-slate-200 bg-white hover:border-brand-500 p-4 rounded-2xl transition-all text-center focus:outline-none flex flex-col items-center" data-value="dr-gomez">
+                                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=100" class="w-12 h-12 rounded-full object-cover mb-2 border border-slate-100 shadow-sm" alt="Dr. Carlos Gómez">
+                                        <span class="text-xs font-bold text-slate-900">Dr. C. Gómez</span>
+                                        <span class="text-[9px] text-slate-500 mt-0.5">Pediatría</span>
+                                    </button>
+
+                                </div>
+                                <input type="hidden" id="selected-doctor" required value="cualquiera">
+                            </div>
+
+                            <!-- Step 1 Button -->
+                            <div class="pt-4">
+                                <button type="button" id="next-to-step-2" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-xl shadow shadow-brand-600/10 transition-all flex items-center justify-center space-x-2">
+                                    <span>Continuar al Paso 2</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ==========================================
+                           STEP 2: DATE & TIME SLOTS SELECTOR
+                           ========================================== -->
+                        <div id="form-step-2" class="space-y-6 transition-all duration-300 hidden">
+                            
+                            <!-- Date Selection -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">3. Elige el día de tu consulta:</label>
+                                <div class="flex justify-between space-x-2 overflow-x-auto pb-2" id="calendar-quick-days">
+                                    <!-- Dynamic days pills injected here -->
+                                </div>
+                                <div class="mt-4">
+                                    <span class="text-[10px] text-slate-500 font-bold block mb-1.5"><i class="fa-regular fa-calendar-days mr-1"></i> O escoge otra fecha en el calendario:</span>
+                                    <input type="date" id="date" required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-800 text-xs focus:border-brand-500 focus:outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Time Slots Selection -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">4. Elige un horario disponible:</label>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block mb-2"><i class="fa-regular fa-sun text-amber-500 mr-1"></i> Turno Mañana:</span>
+                                        <div class="grid grid-cols-3 gap-2" id="slots-morning">
+                                            <button type="button" class="time-slot border border-slate-200 bg-white hover:border-brand-500 text-slate-700 text-xs font-medium py-3 rounded-xl transition-all focus:outline-none" data-time="09:00 AM">09:00 AM</button>
+                                            <button type="button" class="time-slot border border-slate-200 bg-white hover:border-brand-500 text-slate-700 text-xs font-medium py-3 rounded-xl transition-all focus:outline-none" data-time="10:30 AM">10:30 AM</button>
+                                            <button type="button" class="time-slot border border-slate-200 bg-white hover:border-brand-500 text-slate-700 text-xs font-medium py-3 rounded-xl transition-all focus:outline-none" data-time="12:00 PM">12:00 PM</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block mb-2"><i class="fa-regular fa-moon text-cyan-600 mr-1"></i> Turno Tarde:</span>
+                                        <div class="grid grid-cols-3 gap-2" id="slots-afternoon">
+                                            <button type="button" class="time-slot border border-slate-200 bg-white hover:border-brand-500 text-slate-700 text-xs font-medium py-3 rounded-xl transition-all focus:outline-none" data-time="02:30 PM">02:30 PM</button>
+                                            <button type="button" class="time-slot border border-slate-200 bg-white hover:border-brand-500 text-slate-700 text-xs font-medium py-3 rounded-xl transition-all focus:outline-none" data-time="04:00 PM">04:00 PM</button>
+                                            <button type="button" class="time-slot border border-slate-200 bg-white hover:border-brand-500 text-slate-700 text-xs font-medium py-3 rounded-xl transition-all focus:outline-none" data-time="06:30 PM">06:30 PM</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="selected-time" required>
+                            </div>
+
+                            <!-- Step 2 Navigation Buttons -->
+                            <div class="flex space-x-3 pt-4">
+                                <button type="button" id="back-to-step-1" class="w-1/3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-4 rounded-xl transition-all flex items-center justify-center space-x-2">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                    <span>Atrás</span>
+                                </button>
+                                <button type="button" id="next-to-step-3" class="w-2/3 bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-xl shadow shadow-brand-600/10 transition-all flex items-center justify-center space-x-2">
+                                    <span>Paso 3: Tus Datos</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ==========================================
+                           STEP 3: PATIENT CONTACT INFORMATION
+                           ========================================== -->
+                        <div id="form-step-3" class="space-y-5 transition-all duration-300 hidden">
+                            
+                            <div class="bg-brand-50 p-4 rounded-2xl border border-brand-100 flex items-start space-x-3 text-xs mb-3 text-brand-900 font-medium">
+                                <i class="fa-solid fa-clock-rotate-left text-brand-600 text-base mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold">Resumen de Reserva:</p>
+                                    <p class="mt-1" id="step-3-summary-info">Cita solicitada.</p>
+                                </div>
+                            </div>
+
+                            <!-- Name input -->
+                            <div>
+                                <label for="name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nombre Completo <span class="text-rose-500">*</span></label>
+                                <input type="text" id="name" required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-slate-800 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none transition-all placeholder:text-slate-400" placeholder="Ej. Ana García Pérez">
+                            </div>
+
+                            <!-- Contact Grid -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="phone" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Teléfono de Contacto <span class="text-rose-500">*</span></label>
+                                    <input type="tel" id="phone" required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-slate-800 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none transition-all placeholder:text-slate-400" placeholder="Ej. 5512345678">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Correo Electrónico <span class="text-rose-500">*</span></label>
+                                    <input type="email" id="email" required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-slate-800 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none transition-all placeholder:text-slate-400" placeholder="Ej. ana.garcia@gmail.com">
+                                </div>
+                            </div>
+
+                            <!-- Notes -->
+                            <div>
+                                <label for="notes" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Comentarios (Opcional)</label>
+                                <textarea id="notes" rows="2" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-800 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none transition-all placeholder:text-slate-400" placeholder="¿Tienes algún síntoma o dolor particular?"></textarea>
+                            </div>
+
+                            <!-- Step 3 Navigation Buttons -->
+                            <div class="flex space-x-3 pt-4">
+                                <button type="button" id="back-to-step-2" class="w-1/3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-4 rounded-xl transition-all flex items-center justify-center space-x-2">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                    <span>Atrás</span>
+                                </button>
+                                <button type="submit" class="w-2/3 bg-gradient-to-r from-brand-600 to-cyan-600 hover:from-brand-700 hover:to-cyan-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-brand-600/20 transition-all flex items-center justify-center space-x-2">
+                                    <i class="fa-solid fa-check"></i>
+                                    <span>Solicitar Cita Ahora</span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Map Section -->
+    <section class="h-[420px] w-full relative bg-slate-200 m-4 w-auto rounded-[2.5rem] overflow-hidden shadow-sm">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1200')] bg-cover bg-center filter grayscale opacity-75"></div>
+        <div class="absolute inset-0 bg-slate-950/40 backdrop-blur-[1px]"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="glass-panel p-8 rounded-3xl shadow-2xl max-w-sm border border-white/20 text-center mx-6">
+                <div class="w-12 h-12 bg-brand-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-brand-600/20">
+                    <i class="fa-solid fa-location-dot text-lg"></i>
+                </div>
+                <h4 class="font-extrabold text-slate-900 text-base">¿Cómo encontrarnos?</h4>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Ubicados frente al Ángel de la Independencia. Contamos con valet parking gratuito y seguro para todos nuestros pacientes.</p>
+                <a href="https://maps.google.com" target="_blank" class="mt-5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-6 py-3 rounded-xl inline-flex items-center transition-all shadow-md">
+                    <i class="fa-solid fa-location-arrow mr-2"></i> Ver en Google Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-900/60 mt-12 mx-4 mb-4 rounded-[2.5rem]">
+        <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <!-- Brand Column -->
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-gradient-to-tr from-brand-600 to-cyan-500 text-white p-3 rounded-xl">
+                        <i class="fa-solid fa-tooth text-lg"></i>
+                    </div>
+                    <span class="text-lg font-bold text-white tracking-tight">Odonto<span class="text-brand-500">Sana</span></span>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-500">
+                    Clínica OdontoSana lidera la odontología digital en México. Ofrecemos tratamientos personalizados, indoloros y altamente estéticos.
+                </p>
+                <div class="flex space-x-3 pt-3">
+                    <a href="#" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-brand-600 text-slate-400 hover:text-white flex items-center justify-center transition-colors shadow-sm"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-brand-600 text-slate-400 hover:text-white flex items-center justify-center transition-colors shadow-sm"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-brand-600 text-slate-400 hover:text-white flex items-center justify-center transition-colors shadow-sm"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-6">Navegación</h4>
+                <ul class="space-y-3.5 text-xs">
+                    <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
+                    <li><a href="#servicios" class="hover:text-white transition-colors">Especialidades</a></li>
+                    <li><a href="#antes-despues" class="hover:text-white transition-colors">Casos Clínicos</a></li>
+                    <li><a href="#nosotros" class="hover:text-white transition-colors">Médicos</a></li>
+                    <li><a href="#cita" class="hover:text-white transition-colors">Agendar en Línea</a></li>
+                </ul>
+            </div>
+
+            <!-- Services Links -->
+            <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-6">Tratamientos</h4>
+                <ul class="space-y-3.5 text-xs">
+                    <li><a href="#servicios" class="hover:text-white transition-colors">Odontología General</a></li>
+                    <li><a href="#servicios" class="hover:text-white transition-colors">Ortodoncia Invisible</a></li>
+                    <li><a href="#servicios" class="hover:text-white transition-colors">Implantes de Titanio</a></li>
+                    <li><a href="#servicios" class="hover:text-white transition-colors">Blanqueamiento Clínico</a></li>
+                    <li><a href="#servicios" class="hover:text-white transition-colors">Tratamientos de Encías</a></li>
+                </ul>
+            </div>
+
+            <!-- Emergency -->
+            <div class="space-y-4">
+                <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-6">¿Urgencia Dental?</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Si tienes un fuerte dolor dental o fractura de pieza, comunícate inmediatamente a nuestra línea prioritaria de urgencia 24/7.
+                </p>
+                <div class="bg-slate-900 border border-slate-800 p-4.5 rounded-2xl">
+                    <span class="block text-[10px] text-slate-500 font-bold uppercase tracking-widest">Llamar urgencias</span>
+                    <a href="tel:+525512345678" class="text-base font-extrabold text-brand-400 hover:text-brand-300 transition-colors flex items-center mt-1">
+                        <i class="fa-solid fa-phone-volume mr-2 text-brand-500 animate-pulse"></i> +52 (55) 1234-5678
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-8 pt-8 mt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center text-[10px] text-slate-600">
+            <p>&copy; 2026 Clínica Dental OdontoSana. Todos los derechos reservados.</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0">
+                <a href="#" class="hover:text-white transition-colors">Aviso de Privacidad</a>
+                <a href="#" class="hover:text-white transition-colors">Términos y Condiciones</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity" aria-hidden="true" id="close-modal-overlay"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <div class="relative inline-block align-middle bg-white rounded-[2rem] px-6 pt-5 pb-6 text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-8 border border-slate-100">
+                <div class="absolute top-4 right-4">
+                    <button type="button" id="close-modal-x" class="text-slate-400 hover:text-slate-600 hover:bg-slate-100 p-2.5 rounded-xl transition-all focus:outline-none">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-emerald-100 text-emerald-600 mb-4 animate-bounce">
+                        <i class="fa-solid fa-calendar-check text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-950 text-center" id="modal-title">¡Solicitud Recibida!</h3>
+                    <div class="mt-4 text-sm text-slate-600 text-center space-y-3">
+                        <p>Hemos procesado tu solicitud de cita de valoración con éxito:</p>
+                        <!-- Summary Card -->
+                        <div class="bg-slate-50 border border-slate-200/60 rounded-2xl p-5 text-left max-w-sm mx-auto space-y-3 text-xs">
+                            <p><strong>Paciente:</strong> <span id="summary-name" class="text-slate-900 font-semibold"></span></p>
+                            <p><strong>Tratamiento:</strong> <span id="summary-service" class="text-slate-900 font-semibold"></span></p>
+                            <p><strong>Especialista:</strong> <span id="summary-doctor" class="text-slate-900 font-semibold"></span></p>
+                            <p><strong>Fecha y Hora:</strong> <span id="summary-datetime" class="text-slate-900 font-semibold text-brand-700"></span></p>
+                        </div>
+                        <p class="text-xs text-brand-600 font-bold mt-2">
+                            <i class="fa-solid fa-circle-info mr-1"></i> Te llamaremos en menos de 2 horas al número provisto para confirmar definitivamente.
+                        </p>
+                    </div>
+                    <div class="mt-6 w-full">
+                        <button type="button" id="close-modal-btn" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 px-4 rounded-xl shadow-md transition-all">
+                            Entendido, ¡gracias!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>

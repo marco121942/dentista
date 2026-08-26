@@ -1,0 +1,211 @@
+/* Modern Styles for OdontoSana Dentist Website */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Scroll margin offset for anchoring below sticky header */
+section {
+    scroll-margin-top: 5rem; /* matches h-20 (80px) header */
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.glass-panel-dark {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Selected active state for time slots in appointment simulator */
+.time-slot.selected {
+    background-color: #0d9488 !important; /* brand-600 */
+    color: #ffffff !important;
+    border-color: #0d9488 !important;
+    box-shadow: 0 8px 15px rgba(13, 148, 136, 0.3);
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* ==========================================
+   Selected States for Multi-step Form
+   ========================================== */
+.service-pill.selected {
+    border-color: #0d9488 !important;
+    background-color: #f0fdfa !important;
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.12);
+    transform: scale(1.02);
+}
+
+.doctor-card.selected {
+    border-color: #0d9488 !important;
+    background-color: #f0fdfa !important;
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.12);
+    transform: scale(1.03);
+}
+
+/* Quick calendar day pill styling */
+.day-pill {
+    border: 2px solid #e2e8f0;
+    background-color: #ffffff;
+    color: #334155;
+    padding: 12px 10px;
+    border-radius: 16px;
+    min-width: 65px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.day-pill:hover {
+    border-color: #0d9488;
+    background-color: #f0fdfa/30;
+    transform: translateY(-1px);
+}
+
+.day-pill.selected {
+    background-color: #0d9488 !important;
+    color: #ffffff !important;
+    border-color: #0d9488 !important;
+    box-shadow: 0 8px 15px rgba(13, 148, 136, 0.25);
+    transform: translateY(-2px) scale(1.04);
+}
+
+/* ==========================================
+   Before/After Image Comparison Slider
+   ========================================== */
+.ba-slider {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    --exposure: 50%;
+}
+
+/* Before image wrapper with dynamic clip-path */
+.ba-before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(0 0, var(--exposure) 0, var(--exposure) 100%, 0 100%);
+    pointer-events: none;
+}
+
+/* Invisible range input overlaid on top to capture all drag/touch events */
+.ba-range {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 30;
+    margin: 0;
+    padding: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Handle bar at the boundary of exposure */
+.ba-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--exposure);
+    width: 4px;
+    background-color: #ffffff;
+    transform: translateX(-50%);
+    z-index: 20;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Center circle handler */
+.ba-handle::after {
+    content: '\f337'; /* FontAwesome standard arrows-left-right icon unicode */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #0d9488;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    border: 3px solid #ccfbf1;
+    font-size: 14px;
+    transition: transform 0.15s ease;
+}
+
+.ba-slider:hover .ba-handle::after {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* ==========================================
+   Scroll Reveal Animations
+   ========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1), 
+                transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1), 
+                transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1), 
+                transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.reveal-zoom {
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1), 
+                transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.revealed {
+    opacity: 1 !important;
+    transform: translateY(0) translateX(0) scale(1) !important;
+}
+
+/* Stagger delay classes for lists / grids */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+
+/* Custom shadow animations */
+.hover-card-shadow {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-card-shadow:hover {
+    box-shadow: 0 20px 25px -5px rgba(13, 148, 136, 0.12), 0 8px 10px -6px rgba(13, 148, 136, 0.12);
+}
